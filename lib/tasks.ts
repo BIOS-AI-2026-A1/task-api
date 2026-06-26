@@ -1,5 +1,5 @@
 export interface Task {
-  id: number;
+  readonly id: number;
   title: string;
   done: boolean;
 }
@@ -10,11 +10,12 @@ export interface Task {
  * Soporta: listar, crear, obtener por id y borrar por id.
  */
 export class TaskStore {
-  private tasks: Task[] = [];
+  // Map preserva el orden de inserción, así que `list()` mantiene el orden de alta.
+  private tasks = new Map<number, Task>();
   private nextId = 1;
 
   list(): Task[] {
-    return [...this.tasks];
+    return [...this.tasks.values()];
   }
 
   add(title: string): Task {
@@ -23,27 +24,16 @@ export class TaskStore {
       throw new Error("El título de la tarea no puede estar vacío");
     }
     const task: Task = { id: this.nextId++, title: clean, done: false };
-    this.tasks.push(task);
+    this.tasks.set(task.id, task);
     return task;
   }
 
   get(id: number): Task | undefined {
-    const i = this.indexOf(id);
-    return i === -1 ? undefined : this.tasks[i];
+    return this.tasks.get(id);
   }
 
   remove(id: number): boolean {
-    const i = this.indexOf(id);
-    if (i === -1) {
-      return false;
-    }
-    this.tasks.splice(i, 1);
-    return true;
-  }
-
-  // Único lugar que define "ubicar una tarea por id".
-  private indexOf(id: number): number {
-    return this.tasks.findIndex((t) => t.id === id);
+    return this.tasks.delete(id);
   }
 }
 
@@ -52,5 +42,8 @@ export class TaskStore {
  * (En dev, el estado vive mientras corre el servidor — suficiente para el demo.)
  */
 export const store = new TaskStore();
-store.add("Aprender plan mode");
-store.add("Crear un slash command");
+
+// Datos de ejemplo para el demo.
+for (const title of ["Aprender plan mode", "Crear un slash command"]) {
+  store.add(title);
+}

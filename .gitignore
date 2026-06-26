@@ -6,3 +6,6 @@ next-env.d.ts
 *.log
 .DS_Store
 .claude/settings.local.json
+
+# Caché incremental del compilador de TypeScript (artefacto de build)
+tsconfig.tsbuildinfo

@@ -6,6 +6,18 @@
         "hooks": [
           { "type": "command", "command": "npm run format" }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\"  && npm test >&2 || exit 2",
+            "if" : "Bash(git commit*)",
+            "timeout": 120,
+            "statusMessage": "Gate pre-commit: corriendo tests..."
+          }
+        ]
       }
     ]
   }
