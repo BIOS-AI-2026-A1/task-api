@@ -1,0 +1,14 @@
+Lee la estructura de este repo (app/, lib/), el package.json y busca un
+.env.example si existe. Sin que yo te diga nada más, infiere el diagrama
+de Contexto en C4 (nivel 1): quién usa el sistema y con qué sistemas
+externos se conecta. Escríbelo en Mermaid (C4Context) y guárdalo en
+docs/architecture/c4-context.md. Si no hay evidencia de un sistema
+externo, no lo inventes.
+
+Justifica cada sistema externo del diagrama con la línea exacta del
+código o del package.json que lo evidencia. Si no puedes justificarlo,
+elimínalo del diagrama.
+
+Ahora genera el nivel 2 (Contenedores) del mismo sistema: qué piezas
+grandes lo componen (app, store de datos) y cómo se hablan. Guárdalo en
+docs/architecture/c4-container.md.

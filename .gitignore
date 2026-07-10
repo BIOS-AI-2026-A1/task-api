@@ -9,3 +9,13 @@ next-env.d.ts
 
 # Caché incremental del compilador de TypeScript (artefacto de build)
 tsconfig.tsbuildinfo
+
+# Variables de entorno (contiene DATABASE_URL)
+.env
+
+# Base de datos SQLite local de Prisma
+prisma/dev.db
+prisma/dev.db-journal
+
+# Prisma Client generado (se regenera con `npx prisma generate`)
+lib/generated/

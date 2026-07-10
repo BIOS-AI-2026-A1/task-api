@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { DELETE } from "@/app/tasks/[id]/route";
+import { PATCH } from "@/app/tasks/[id]/complete/route";
 import { store } from "@/lib/tasks";
 
 // Tests del route handler DELETE /tasks/:id: cubren la traducción de cada caso
@@ -32,5 +33,27 @@ describe("DELETE /tasks/:id", () => {
     const res = await DELETE(req, params(String(task.id)));
     expect(res.status).toBe(204);
     expect(store.get(task.id)).toBeUndefined();
+  });
+});
+
+describe("PATCH /tasks/:id/complete", () => {
+  it("responde 400 cuando el id no es un entero válido", async () => {
+    const res = await PATCH(req, params("abc"));
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toBeTruthy();
+  });
+
+  it("responde 404 cuando la tarea no existe", async () => {
+    const res = await PATCH(req, params("999999"));
+    expect(res.status).toBe(404);
+    expect((await res.json()).error).toBeTruthy();
+  });
+
+  it("responde 200 y marca la tarea como completada cuando existe", async () => {
+    const task = store.add("para completar");
+    const res = await PATCH(req, params(String(task.id)));
+    expect(res.status).toBe(200);
+    expect((await res.json()).done).toBe(true);
+    expect(store.get(task.id)?.done).toBe(true);
   });
 });

@@ -7,7 +7,7 @@ export interface Task {
 /**
  * Almacén de tareas en memoria.
  *
- * Soporta: listar, crear, obtener por id y borrar por id.
+ * Soporta: listar, crear, obtener por id, completar por id y borrar por id.
  */
 export class TaskStore {
   // Map preserva el orden de inserción, así que `list()` mantiene el orden de alta.
@@ -30,6 +30,15 @@ export class TaskStore {
 
   get(id: number): Task | undefined {
     return this.tasks.get(id);
+  }
+
+  complete(id: number): Task | undefined {
+    const task = this.tasks.get(id);
+    if (!task) {
+      return undefined;
+    }
+    task.done = true;
+    return task;
   }
 
   remove(id: number): boolean {

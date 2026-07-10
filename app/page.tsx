@@ -12,6 +12,10 @@ export default function Home() {
           <code>POST /tasks</code> — crea una tarea (body <code>{`{ "title": "..." }`}</code>)
         </li>
         <li>
+          <code>PATCH /tasks/:id/complete</code> — marca una tarea como completada (200 con la
+          tarea, 404 si no existe)
+        </li>
+        <li>
           <code>DELETE /tasks/:id</code> — borra una tarea (204 si existía, 404 si no)
         </li>
       </ul>

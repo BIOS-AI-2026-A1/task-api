@@ -30,6 +30,24 @@ describe("TaskStore", () => {
     expect(store.get(999)).toBeUndefined();
   });
 
+  it("completa una tarea existente y devuelve la tarea con done en true", () => {
+    const a = store.add("uno");
+    expect(a.done).toBe(false);
+    const completed = store.complete(a.id);
+    expect(completed?.done).toBe(true);
+    expect(store.get(a.id)?.done).toBe(true);
+  });
+
+  it("devuelve undefined al completar un id inexistente (→ 404)", () => {
+    expect(store.complete(999)).toBeUndefined();
+  });
+
+  it("completar es idempotente: dos veces deja done en true", () => {
+    const a = store.add("uno");
+    store.complete(a.id);
+    expect(store.complete(a.id)?.done).toBe(true);
+  });
+
   it("borra una tarea existente y devuelve true", () => {
     const a = store.add("uno");
     expect(store.remove(a.id)).toBe(true);

@@ -1,0 +1,20 @@
+// Esquema de Prisma para task-api.
+// Modela la entidad Task que hoy vive en memoria en lib/tasks.ts (TaskStore).
+// La URL de conexión se configura en prisma.config.ts (requisito de Prisma 7).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Task {
+  id        Int      @id @default(autoincrement())
+  title     String
+  done      Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
